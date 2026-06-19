@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Coin des Animaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F4;
+    --card:#FFFFFF;
+    --sage:#A8B89A;
+    --sage-deep:#8FA180;
+    --brown:#6F5A49;
+    --beige:#DDD2C2;
+    --accent:#C9B59A;
+    --ok-bg:#EEF2E9;
+    --ok-text:#5C7350;
+    --no-bg:#F5EDE6;
+    --no-text:#9C7A5C;
+    --shadow: 0 8px 24px rgba(111,90,73,0.08);
+    --shadow-soft: 0 4px 14px rgba(111,90,73,0.06);
+    --radius: 20px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--brown);
+    font-family:'Poppins',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Playfair Display',serif;
+    color:#4A3B2F;
+    margin:0;
+  }
+  .view{
+    display:none;
+    min-height:100vh;
+    width:100%;
+    animation:fadeIn .5s ease;
+  }
+  .view.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){
+    .view{animation:none;}
+    *{transition:none !important;}
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:32px 24px 80px;
+  }
+
+  /* top nav */
+  .topnav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:920px;
+    margin:0 auto;
+    padding:24px 24px 0;
+  }
+  .brand{
+    font-family:'Playfair Display',serif;
+    font-size:1.15rem;
+    font-weight:600;
+    color:#4A3B2F;
+    text-decoration:none;
+    letter-spacing:0.2px;
+  }
+  .nav-dots{
+    display:flex;
+    gap:8px;
+  }
+  .nav-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--beige);
+    transition:background .3s ease, transform .3s ease;
+  }
+  .nav-dot.done{background:var(--sage);}
+  .nav-dot.current{background:var(--brown); transform:scale(1.3);}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Poppins',sans-serif;
+    font-size:0.95rem;
+    font-weight:500;
+    color:#fff;
+    background:var(--sage);
+    border:none;
+    padding:14px 30px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:var(--shadow-soft);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    text-decoration:none;
+  }
+  .btn:hover{background:var(--sage-deep); transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn:focus-visible{outline:3px solid var(--brown); outline-offset:3px;}
+  .btn.secondary{
+    background:transparent;
+    color:var(--brown);
+    border:1.5px solid var(--beige);
+    box-shadow:none;
+  }
+  .btn.secondary:hover{background:var(--card); border-color:var(--accent);}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none;}
+
+  /* ===== HERO / Page 1 ===== */
+  .hero{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    align-items:center;
+    gap:48px;
+    min-height:100vh;
+    max-width:1100px;
+    margin:0 auto;
+    padding:24px;
+  }
+  @media (max-width:780px){
+    .hero{grid-template-columns:1fr; min-height:auto; padding-top:60px;}
+  }
+  .hero-eyebrow{
+    font-size:0.78rem;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:500;
+    margin-bottom:18px;
+    display:block;
+  }
+  .hero h1{
+    font-size:3.4rem;
+    line-height:1.05;
+    margin-bottom:22px;
+  }
+  @media (max-width:780px){ .hero h1{font-size:2.4rem;} }
+  .hero p.lead{
+    font-size:1.15rem;
+    color:#7a6754;
+    margin-bottom:10px;
+    line-height:1.6;
+  }
+  .hero p.goal{
+    font-size:0.95rem;
+    color:#9a8a78;
+    font-style:italic;
+    margin:18px 0 32px;
+    line-height:1.6;
+    border-left:2px solid var(--accent);
+    padding-left:16px;
+  }
+  .hero-art{
+    aspect-ratio:1/1;
+    border-radius:28px;
+    background:linear-gradient(160deg,#fff 0%,var(--beige) 100%);
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-art .placeholder-label{
+    position:absolute; bottom:16px; left:16px; right:16px;
+    font-size:0.7rem; color:#a8967f; text-align:center;
+    background:rgba(255,255,255,.7); padding:6px 10px; border-radius:8px;
+  }
+  .hero-art svg{width:62%; height:62%;}
+
+  /* ===== MENU / Page 2 ===== */
+  .page-head{
+    text-align:center;
+    margin-bottom:48px;
+  }
+  .page-head h2{font-size:2.1rem; margin-bottom:10px;}
+  .page-head p{color:#9a8a78; font-size:1rem;}
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:680px){ .card-grid{grid-template-columns:1fr;} }
+
+  .menu-card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:32px 28px;
+    box-shadow:var(--shadow-soft);
+    transition:transform .3s ease, box-shadow .3s ease;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .menu-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .menu-card .icon{
+    width:46px;height:46px;
+    color:var(--sage-deep);
+  }
+  .menu-card h3{font-size:1.35rem;}
+  .menu-card p{color:#9a8a78; font-size:0.92rem; margin:0; flex-grow:1;}
+  .menu-card .btn{align-self:flex-start; margin-top:6px;}
+  .menu-card .status{
+    font-size:0.74rem;
+    color:var(--sage-deep);
+    font-weight:500;
+    display:none;
+  }
+  .menu-card.is-done .status{display:block;}
+
+  /* ===== Activity shared ===== */
+  .activity-card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:36px;
+    box-shadow:var(--shadow-soft);
+    margin-bottom:28px;
+  }
+  @media (max-width:600px){ .activity-card{padding:24px;} }
+  .activity-title{
+    font-size:1.7rem;
+    margin-bottom:6px;
+  }
+  .activity-sub{
+    color:#9a8a78;
+    font-size:0.92rem;
+    margin-bottom:26px;
+  }
+
+  /* audio */
+  .audio-block{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:var(--bg);
+    border-radius:16px;
+    padding:18px 22px;
+    margin-bottom:8px;
+  }
+  .audio-block svg{width:30px;height:30px; color:var(--sage-deep); flex-shrink:0;}
+  .audio-block audio{flex-grow:1; width:100%; height:38px;}
+  .audio-note{
+    font-size:0.78rem;
+    color:#ad9c89;
+    margin:10px 2px 0;
+  }
+  .transcript-toggle{
+    background:none;border:none;
+    color:var(--sage-deep);
+    font-size:0.85rem;
+    font-weight:500;
+    cursor:pointer;
+    padding:10px 0 0;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .transcript{
+    display:none;
+    margin-top:14px;
+    padding:16px 18px;
+    background:var(--bg);
+    border-radius:12px;
+    font-size:0.9rem;
+    line-height:1.7;
+    color:#7a6754;
+  }
+  .transcript.show{display:block;}
+
+  /* quiz */
+  .q-block{margin-top:30px;}
+  .q-block:first-of-type{margin-top:0;}
+  .q-text{
+    font-weight:500;
+    color:#4A3B2F;
+    margin-bottom:14px;
+    font-size:1rem;
+  }
+  .q-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:24px;height:24px;
+    background:var(--beige);
+    color:var(--brown);
+    border-radius:50%;
+    font-size:0.75rem;
+    font-weight:600;
+    margin-right:10px;
+  }
+  .opts{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    background:var(--bg);
+    border:1.5px solid transparent;
+    border-radius:14px;
+    padding:14px 18px;
+    font-family:'Poppins',sans-serif;
+    font-size:0.94rem;
+    color:#4A3B2F;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent); background:#fff;}
+  .opt:focus-visible{outline:3px solid var(--brown); outline-offset:2px;}
+  .opt .dot{
+    width:10px;height:10px;border-radius:50%;
+    border:1.5px solid var(--accent);
+    flex-shrink:0;
+  }
+  .opt.correct{background:var(--ok-bg); border-color:var(--sage); color:var(--ok-text);}
+  .opt.correct .dot{background:var(--sage); border-color:var(--sage);}
+  .opt.incorrect{background:var(--no-bg); border-color:var(--accent); color:var(--no-text);}
+  .opt:disabled{cursor:default;}
+  .opt-feedback{
+    font-size:0.8rem;
+    margin-top:8px;
+    margin-left:2px;
+    min-height:18px;
+    font-weight:500;
+  }
+  .opt-feedback.ok{color:var(--sage-deep);}
+  .opt-feedback.no{color:#b08a64;}
+
+  .tf-row{display:flex; gap:12px;}
+  .tf-row .opt{flex:1; justify-content:center;}
+
+  .blank-input{
+    border:none;
+    border-bottom:2px solid var(--accent);
+    background:transparent;
+    font-family:'Poppins',sans-serif;
+    font-size:0.95rem;
+    color:#4A3B2F;
+    padding:4px 6px;
+    width:130px;
+    text-align:center;
+  }
+  .blank-input:focus{outline:none; border-color:var(--sage-deep); background:#fff;}
+  .blank-input.correct{border-color:var(--sage); color:var(--ok-text);}
+  .blank-input.incorrect{border-color:#d9a679; color:var(--no-text);}
+
+  /* Association */
+  .match-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 24px;
+  }
+  @media (max-width:560px){ .match-grid{grid-template-columns:1fr;} }
+  .match-item{
+    background:var(--bg);
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:0.9rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  select.match-select{
+    font-family:'Poppins',sans-serif;
+    font-size:0.85rem;
+    border:1.5px solid var(--beige);
+    border-radius:8px;
+    padding:6px 8px;
+    background:#fff;
+    color:#4A3B2F;
+  }
+  select.match-select.correct{border-color:var(--sage); color:var(--ok-text); background:var(--ok-bg);}
+  select.match-select.incorrect{border-color:#d9a679; color:var(--no-text); background:var(--no-bg);}
+
+  .score-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--ok-bg);
+    color:var(--ok-text);
+    font-size:0.85rem;
+    font-weight:500;
+    padding:8px 16px;
+    border-radius:999px;
+    margin-top:24px;
+  }
+
+  /* Activity 3 — adoption form */
+  .form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  @media (max-width:680px){ .form-grid{grid-template-columns:1fr;} }
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{font-size:0.8rem; color:#9a8a78; font-weight:500;}
+  .field input, .field select{
+    font-family:'Poppins',sans-serif;
+    font-size:0.92rem;
+    padding:12px 14px;
+    border:1.5px solid var(--beige);
+    border-radius:12px;
+    background:var(--bg);
+    color:#4A3B2F;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--sage-deep); background:#fff;}
+  .field.full{grid-column:1/-1;}
+
+  .adopt-card{
+    margin-top:32px;
+    background:linear-gradient(160deg,#fff,var(--bg));
+    border:1.5px solid var(--accent);
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    display:none;
+  }
+  .adopt-card.show{display:block; animation:fadeIn .5s ease;}
+  .adopt-card .label{
+    font-size:0.72rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  .adopt-card h3{font-size:1.6rem; margin-bottom:18px;}
+  .adopt-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 28px;
+    text-align:left;
+    font-size:0.88rem;
+    margin-bottom:18px;
+  }
+  .adopt-grid div span{display:block; color:#ad9c89; font-size:0.72rem; margin-bottom:2px;}
+  .adopt-quote{
+    font-style:italic;
+    color:#7a6754;
+    border-top:1px solid var(--beige);
+    padding-top:16px;
+    font-size:0.95rem;
+  }
+
+  /* Activity 4 — speaking */
+  .mic-wrap{
+    text-align:center;
+    padding:20px 0 6px;
+  }
+  .mic-circle{
+    width:88px;height:88px;
+    border-radius:50%;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 18px;
+    color:var(--sage-deep);
+    transition:transform .3s ease, background .3s ease;
+  }
+  .mic-circle svg{width:36px;height:36px;}
+  .mic-circle.recording{background:var(--ok-bg); transform:scale(1.08);}
+  .rec-status{font-size:0.85rem; color:#9a8a78; margin-bottom:6px;}
+  .starters{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+  }
+  .starter-chip{
+    background:var(--bg);
+    border-radius:999px;
+    padding:9px 18px;
+    font-size:0.85rem;
+    color:#7a6754;
+  }
+
+  /* nav buttons row */
+  .step-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:36px;
+  }
+
+  /* final page */
+  .final-wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 24px;
+  }
+  .cert{
+    border:1.5px solid var(--accent);
+    border-radius:24px;
+    padding:60px 50px;
+    max-width:480px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  .cert .icon-wrap{
+    width:70px;height:70px;
+    border-radius:50%;
+    background:var(--ok-bg);
+    color:var(--sage-deep);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 24px;
+  }
+  .cert .icon-wrap svg{width:32px;height:32px;}
+  .cert h2{font-size:2rem; margin-bottom:14px;}
+  .cert p{color:#9a8a78; font-size:1rem; line-height:1.6; margin-bottom:6px;}
+
+  .skip-note{
+    font-size:0.72rem;
+    color:#c2b3a0;
+    text-align:center;
+    margin-top:18px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="topnav" id="topnav" style="display:none;">
+  <a href="#" class="brand" onclick="goTo('home');return false;">Le Coin des Animaux</a>
+  <div class="nav-dots" id="navDots"></div>
+</nav>
+
+<!-- ============ PAGE 1 — HERO ============ -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div>
+      <span class="hero-eyebrow">FLE · Niveau A1</span>
+      <h1>Le Coin<br>des Animaux</h1>
+      <p class="lead">Bienvenue !<br>Découvrons les animaux de compagnie en français.</p>
+      <p class="goal">À la fin de cette activité, tu pourras parler de ton animal préféré.</p>
+      <button class="btn" onclick="goTo('menu')">Commencer</button>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="95" fill="#F1ECE3"/>
+        <ellipse cx="65" cy="120" rx="28" ry="22" fill="#A8B89A" opacity="0.55"/>
+        <circle cx="65" cy="92" r="20" fill="#A8B89A" opacity="0.75"/>
+        <path d="M50 78 L46 60 L62 74Z" fill="#A8B89A" opacity="0.75"/>
+        <path d="M80 78 L84 60 L68 74Z" fill="#A8B89A" opacity="0.75"/>
+        <ellipse cx="135" cy="125" rx="30" ry="24" fill="#C9B59A" opacity="0.65"/>
+        <circle cx="135" cy="96" r="21" fill="#C9B59A" opacity="0.85"/>
+        <ellipse cx="126" cy="78" rx="6" ry="12" fill="#C9B59A" opacity="0.85" transform="rotate(-15 126 78)"/>
+        <ellipse cx="144" cy="78" rx="6" ry="12" fill="#C9B59A" opacity="0.85" transform="rotate(15 144 78)"/>
+        <circle cx="58" cy="90" r="2.5" fill="#6F5A49"/>
+        <circle cx="72" cy="90" r="2.5" fill="#6F5A49"/>
+        <circle cx="128" cy="94" r="2.5" fill="#6F5A49"/>
+        <circle cx="142" cy="94" r="2.5" fill="#6F5A49"/>
+      </svg>
+      <span class="placeholder-label">Illustration vectorielle intégrée</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 — MENU ============ -->
+<section class="view" id="view-menu">
+  <div class="wrap">
+    <div class="page-head">
+      <h2>Menu des activités</h2>
+      <p>Choisis une compétence pour commencer.</p>
+    </div>
+    <div class="card-grid">
+
+      <div class="menu-card" id="card-listen">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 14v-3a9 9 0 0118 0v3"/><path d="M21 14a2 2 0 01-2 2h-1v-5h1a2 2 0 012 2zM3 14a2 2 0 002 2h1v-5H5a2 2 0 00-2 2z"/></svg>
+        <h3>Écouter</h3>
+        <p>Écoute l'histoire de Thomas et ses trois animaux.</p>
+        <button class="btn secondary" onclick="goTo('listen')">Écouter</button>
+        <span class="status">✓ Terminé</span>
+      </div>
+
+      <div class="menu-card" id="card-read">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5.5C3 4.67 3.67 4 4.5 4H12v16H4.5A1.5 1.5 0 013 18.5v-13z"/><path d="M21 5.5c0-.83-.67-1.5-1.5-1.5H12v16h7.5c.83 0 1.5-.67 1.5-1.5v-13z"/></svg>
+        <h3>Lire</h3>
+        <p>Lis l'histoire de Max, un chien très joueur.</p>
+        <button class="btn secondary" onclick="goTo('read')">Lire</button>
+        <span class="status">✓ Terminé</span>
+      </div>
+
+      <div class="menu-card" id="card-write">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        <h3>Écrire</h3>
+        <p>Crée ton propre animal de compagnie.</p>
+        <button class="btn secondary" onclick="goTo('write')">Écrire</button>
+        <span class="status">✓ Terminé</span>
+      </div>
+
+      <div class="menu-card" id="card-speak">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg>
+        <h3>Parler</h3>
+        <p>Présente ton animal préféré à voix haute.</p>
+        <button class="btn secondary" onclick="goTo('speak')">Parler</button>
+        <span class="status">✓ Terminé</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 3 — ACTIVITÉ 1 : COMPRÉHENSION ORALE ============ -->
+<section class="view" id="view-listen">
+  <div class="wrap">
+    <div class="activity-card">
+      <h2 class="activity-title">Écoute l'histoire de Thomas</h2>
+      <p class="activity-sub">Compréhension orale — écoute, puis réponds aux questions.</p>
+
+      <div class="audio-block">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10v4h4l5 5V5L7 10H3z"/><path d="M16 8a5 5 0 010 8M19 5a9 9 0 010 14"/></svg>
+        <audio controls preload="none" id="audioThomas">
+          <source src="audio/thomas.mp3" type="audio/mpeg">
+          Votre navigateur ne supporte pas la lecture audio.
+        </audio>
+      </div>
+      <p class="audio-note">Fichier attendu dans le dossier : <code>audio/thomas.mp3</code></p>
+
+      <button class="transcript-toggle" onclick="toggleTranscript()">Voir la transcription</button>
+      <div class="transcript" id="transcriptBox">
+        Bonjour ! Je m'appelle Thomas. J'ai trois animaux à la maison. J'ai un chat. J'ai un chien. Et j'ai un lapin.
+        Mon lapin s'appelle Jeannot. Jeannot est petit et blanc. Jeannot aime manger des carottes. Il adore les carottes !
+        Mon chat et mon chien jouent souvent avec Jeannot dans le jardin. Jeannot habite dans une cage, à l'intérieur de la maison.
+        Voilà mes trois animaux : un chat, un chien, et Jeannot le lapin. Merci de m'avoir écouté !
+      </div>
+
+      <div id="quizListen"></div>
+
+      <div id="listenScore"></div>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn secondary" onclick="goTo('menu')">← Retour au menu</button>
+      <button class="btn" onclick="goTo('read')">Suivant →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 — ACTIVITÉ 2 : COMPRÉHENSION ÉCRITE ============ -->
+<section class="view" id="view-read">
+  <div class="wrap">
+    <div class="activity-card">
+      <h2 class="activity-title">Lis l'histoire de Max</h2>
+      <p class="activity-sub">Compréhension écrite — lis le texte, puis fais les activités.</p>
+
+      <div class="transcript show" style="margin-bottom:8px;">
+        Voici Max. Max est un chien. Il a trois ans.<br>
+        Max aime manger des croquettes et des biscuits.<br>
+        Son jouet préféré est une balle rouge.<br>
+        La nuit, Max dort dans un panier, dans la cuisine.<br>
+        Max est gentil et très joueur. Il adore les enfants.
+      </div>
+
+      <div id="quizRead"></div>
+
+      <div id="readScore"></div>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn secondary" onclick="goTo('listen')">← Précédent</button>
+      <button class="btn" onclick="goTo('write')">Suivant →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5 — ACTIVITÉ 3 : PRODUCTION ÉCRITE ============ -->
+<section class="view" id="view-write">
+  <div class="wrap">
+    <div class="activity-card">
+      <h2 class="activity-title">Crée ton animal</h2>
+      <p class="activity-sub">Production écrite — remplis la fiche d'adoption.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-nom">Nom</label>
+          <input id="f-nom" type="text" placeholder="Ex : Bella">
+        </div>
+        <div class="field">
+          <label for="f-age">Âge</label>
+          <input id="f-age" type="text" placeholder="Ex : 2 ans">
+        </div>
+        <div class="field">
+          <label for="f-animal">Animal</label>
+          <select id="f-animal">
+            <option value="">Choisis...</option>
+            <option>un chat</option>
+            <option>un chien</option>
+            <option>un lapin</option>
+            <option>un oiseau</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-couleur">Couleur</label>
+          <input id="f-couleur" type="text" placeholder="Ex : noir et blanc">
+        </div>
+        <div class="field">
+          <label for="f-nourriture">Nourriture préférée</label>
+          <input id="f-nourriture" type="text" placeholder="Ex : le poisson">
+        </div>
+        <div class="field">
+          <label for="f-jouet">Jouet préféré</label>
+          <input id="f-jouet" type="text" placeholder="Ex : une souris en tissu">
+        </div>
+        <div class="field full">
+          <label for="f-caractere">Caractère</label>
+          <input id="f-caractere" type="text" placeholder="Ex : calme et curieux">
+        </div>
+        <div class="field full">
+          <label for="f-phrase">J'aime mon animal parce que…</label>
+          <input id="f-phrase" type="text" placeholder="Écris une phrase complète">
+        </div>
+      </div>
+
+      <div class="step-actions" style="margin-top:24px;">
+        <span></span>
+        <button class="btn" onclick="generateAdoptCard()">Créer ma fiche</button>
+      </div>
+
+      <div class="adopt-card" id="adoptCard">
+        <div class="label">Fiche d'adoption</div>
+        <h3 id="adoptName">—</h3>
+        <div class="adopt-grid">
+          <div><span>Âge</span><strong id="aAge">—</strong></div>
+          <div><span>Animal</span><strong id="aAnimal">—</strong></div>
+          <div><span>Couleur</span><strong id="aCouleur">—</strong></div>
+          <div><span>Nourriture préférée</span><strong id="aNourriture">—</strong></div>
+          <div><span>Jouet préféré</span><strong id="aJouet">—</strong></div>
+          <div><span>Caractère</span><strong id="aCaractere">—</strong></div>
+        </div>
+        <div class="adopt-quote" id="aPhrase">—</div>
+      </div>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn secondary" onclick="goTo('read')">← Précédent</button>
+      <button class="btn" onclick="goTo('speak')">Suivant →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 6 — ACTIVITÉ 4 : PRODUCTION ORALE ============ -->
+<section class="view" id="view-speak">
+  <div class="wrap">
+    <div class="activity-card">
+      <h2 class="activity-title">Présente ton animal préféré</h2>
+      <p class="activity-sub">Production orale — enregistre-toi à voix haute.</p>
+
+      <div class="mic-wrap">
+        <div class="mic-circle" id="micCircle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg>
+        </div>
+        <div class="rec-status" id="recStatus">Appuie pour t'enregistrer</div>
+        <button class="btn" id="recBtn" onclick="toggleRecording()">Commencer l'enregistrement</button>
+        <div id="recPlayback" style="display:none; margin-top:15px;"></div>
+      </div>
+
+      <div class="starters">
+        <span class="starter-chip">Il s'appelle…</span>
+        <span class="starter-chip">Il a…</span>
+        <span class="starter-chip">Il aime…</span>
+        <span class="starter-chip">Il mange…</span>
+        <span class="starter-chip">Il est…</span>
+        <span class="starter-chip">Merci.</span>
+      </div>
+      <p class="skip-note">L'enregistrement utilise le microphone de ton navigateur. Si l'accès est refusé, tu peux t'enregistrer avec ton téléphone.</p>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn secondary" onclick="goTo('write')">← Précédent</button>
+      <button class="btn" onclick="finishCourse()">Terminer →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 7 — FINALE ============ -->
+<section class="view" id="view-final">
+  <div class="final-wrap">
+    <div class="cert">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2>Bravo !</h2>
+      <p>Tu as terminé toutes les activités.</p>
+      <p id="finalScoreDisplay" style="font-weight:600; color:var(--sage-deep); margin:15px 0; font-size:1.2rem;"></p>
+      <p>À bientôt !</p>
+      <button class="btn secondary" style="margin-top:24px;" onclick="restart()">Recommencer</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ================= NAVIGATION & SCORE STATE ================= */
+const order = ['menu','listen','read','write','speak'];
+const completed = {listen:false, read:false, write:false, speak:false};
+
+// Suivi global des points pour l'affichage final
+let totalScore = 0;
+let maxPossibleScore = 0;
+
+function renderDots(current){
+  const nav = document.getElementById('navDots');
+  nav.innerHTML = '';
+  order.filter(k=>k!=='menu').forEach(key=>{
+    const d = document.createElement('span');
+    d.className = 'nav-dot' + (completed[key] ? ' done':'') + (current===key ? ' current':'');
+    nav.appendChild(d);
+  });
+}
+
+function goTo(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  const topnav = document.getElementById('topnav');
+  if(name==='home' || name==='final'){
+    topnav.style.display='none';
+  } else {
+    topnav.style.display='flex';
+    renderDots(name);
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function markDone(key){
+  completed[key] = true;
+  const card = document.getElementById('card-'+key);
+  if(card) card.classList.add('is-done');
+  renderDots(key);
+}
+
+function toggleTranscript(){
+  document.getElementById('transcriptBox').classList.toggle('show');
+}
+
+/* ================= QUIZ ENGINE ================= */
+function buildMCQ(container, data, onAllAnswered){
+  let answeredCount = 0;
+  data.forEach((q, qi)=>{
+    maxPossibleScore++;
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    const qt = document.createElement('div');
+    qt.className = 'q-text';
+    qt.innerHTML = `<span class="q-num">${qi+1}</span>${q.q}`;
+    block.appendChild(qt);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    q.choices.forEach((choice, ci)=>{
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = `<span class="dot"></span>${choice}`;
+      b.onclick = ()=>{
+        const buttons = opts.querySelectorAll('.opt');
+        buttons.forEach(btn=>btn.disabled = true);
+        if(ci === q.correct){
+          b.classList.add('correct');
+          fb.textContent = 'Bonne réponse !';
+          fb.className = 'opt-feedback ok';
+          totalScore++;
+        } else {
+          b.classList.add('incorrect');
+          buttons[q.correct].classList.add('correct');
+          fb.textContent = 'Pas tout à fait — la bonne réponse est surlignée.';
+          fb.className = 'opt-feedback no';
+        }
+        answeredCount++;
+        if(answeredCount === data.length && onAllAnswered) onAllAnswered();
+      };
+      opts.appendChild(b);
+    });
+    block.appendChild(opts);
+    const fb = document.createElement('div');
+    fb.className = 'opt-feedback';
+    block.appendChild(fb);
+    container.appendChild(block);
+  });
+}
+
+function buildTF(container, data, onAnswered){
+  maxPossibleScore++;
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  const qt = document.createElement('div');
+  qt.className = 'q-text';
+  qt.innerHTML = `<span class="q-num">★</span>${data.q}`;
+  block.appendChild(qt);
+  const row = document.createElement('div');
+  row.className = 'tf-row';
+  ['Vrai','Faux'].forEach((label, i)=>{
+    const isTrue = (i===0);
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<span class="dot"></span>${label}`;
+    b.onclick = ()=>{
+      row.querySelectorAll('.opt').forEach(btn=>btn.disabled=true);
+      if(isTrue === data.answer){
+        b.classList.add('correct');
+        fb.textContent = 'Bonne réponse !';
+        fb.className = 'opt-feedback ok';
+        totalScore++;
+      } else {
+        b.classList.add('incorrect');
+        row.children[data.answer ? 0:1].classList.add('correct');
+        fb.textContent = 'Pas tout à fait — regarde la bonne réponse.';
+        fb.className = 'opt-feedback no';
+      }
+      if(onAnswered) onAnswered();
+    };
+    row.appendChild(b);
+  });
+  block.appendChild(row);
+  const fb = document.createElement('div');
+  fb.className = 'opt-feedback';
+  block.appendChild(fb);
+  container.appendChild(block);
+}
+
+function buildBlanks(container, sentence, blanksCount, onBlanksDone){
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  const qt = document.createElement('div');
+  qt.className = 'q-text';
+  qt.innerHTML = `<span class="q-num">✎</span>Complète le texte`;
+  block.appendChild(qt);
+
+  const p = document.createElement('p');
+  p.style.fontSize = '0.95rem';
+  p.style.lineHeight = '2.1';
+  p.style.color = '#4A3B2F';
+
+  let blurCount = 0;
+  let validationTriggered = new Set();
+
+  sentence.forEach((part, index)=>{
+    if(typeof part === 'string'){
+      p.appendChild(document.createTextNode(part));
+    } else {
+      maxPossibleScore++;
+      const input = document.createElement('input');
+      input.className = 'blank-input';
+      input.placeholder = '...';
+      input.dataset.answer = part.answer.toLowerCase();
+      input.dataset.id = index;
+      
+      input.addEventListener('blur', ()=>{
+        const val = input.value.trim().toLowerCase();
+        if(!val) return;
+        
+        if(!validationTriggered.has(input.dataset.id)){
+          validationTriggered.add(input.dataset.id);
+          blurCount++;
+          
+          if(val === input.dataset.answer){
+            input.classList.add('correct');
+            totalScore++;
+          } else {
+            input.classList.add('incorrect');
+            input.value = `${val} (${input.dataset.answer})`;
+          }
+          input.disabled = true;
+          
+          if(blurCount === blanksCount && onBlanksDone) onBlanksDone();
+        }
+      });
+      p.appendChild(input);
+    }
+  });
+  block.appendChild(p);
+  container.appendChild(block);
+}
+
+function buildMatch(container, matchData, onMatchDone){
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  const qt = document.createElement('div');
+  qt.className = 'q-text';
+  qt.innerHTML = `<span class="q-num">⇄</span>Associe les éléments`;
+  block.appendChild(qt);
+
+  const grid = document.createElement('div');
+  grid.className = 'match-grid';
+
+  let resolvedCount = 0;
+
+  matchData.items.forEach(item => {
+    maxPossibleScore++;
+    const row = document.createElement('div');
+    row.className = 'match-item';
+    row.innerHTML = `<span>${item.text}</span>`;
+
+    const sel = document.createElement('select');
+    sel.className = 'match-select';
+    
+    const defOpt = document.createElement('option');
+    defOpt.value = ""; defOpt.textContent = "Choisir...";
+    sel.appendChild(defOpt);
+
+    matchData.options.forEach(opt => {
+      const o = document.createElement('option');
+      o.value = opt; o.textContent = opt;
+      sel.appendChild(o);
+    });
+
+    sel.addEventListener('change', ()=>{
+      if(sel.value === "") return;
+      sel.disabled = true;
+      resolvedCount++;
+      
+      if(sel.value === item.answer){
+        sel.classList.add('correct');
+        totalScore++;
+      } else {
+        sel.classList.add('incorrect');
+      }
+
+      if(resolvedCount === matchData.items.length && onMatchDone) onMatchDone();
+    });
+
+    row.appendChild(sel);
+    grid.appendChild(row);
+  });
+
+  block.appendChild(grid);
+  container.appendChild(block);
+}
+
+/* ----- Activity 1 : Compréhension orale ----- */
+const listenMCQ = [
+  {q:"Thomas a combien d'animaux ?", choices:["Deux","Trois","Quatre"], correct:1},
+  {q:"Comment s'appelle le lapin de Thomas ?", choices:["Max","Luna","Jeannot"], correct:2},
+  {q:"Qu'est-ce que Jeannot aime manger ?", choices:["Les carottes","Les pommes","Le pain"], correct:0},
+  {q:"Quel autre animal a Thomas, en plus du lapin ?", choices:["Un chat et un chien","Un poisson et un chat","Un oiseau et un chien"], correct:0},
+  {q:"Où habite Jeannot ?", choices:["Dans le jardin","Dans une cage, dans la maison","Dans la chambre de Thomas"], correct:1},
+];
+const listenTF = {q:"Jeannot est un chat.", answer:false};
+
+(function initListen(){
+  const c = document.getElementById('quizListen');
+  let mcqDone = false, tfDone = false;
+  buildMCQ(c, listenMCQ, ()=>{ mcqDone = true; checkListenDone(); });
+  buildTF(c, listenTF, ()=>{ tfDone = true; checkListenDone(); });
+  function checkListenDone(){
+    if(mcqDone && tfDone){
+      document.getElementById('listenScore').innerHTML = '<div class="score-pill">✓ Activité terminée — bravo !</div>';
+      markDone('listen');
+    }
+  }
+})();
+
+/* ----- Activity 2 : Compréhension écrite ----- */
+const readMCQ = [
+  {q:"Max est un chat.", choices:["Vrai","Faux"], correct:1},
+  {q:"Max a trois ans.", choices:["Vrai","Faux"], correct:0},
+  {q:"Le jouet préféré de Max est…", choices:["une balle rouge","un os","une corde"], correct:0},
+  {q:"Max dort…", choices:["dans le jardin","dans un panier, dans la cuisine","dans le salon"], correct:1},
+];
+
+const associationData = {
+  items: [
+    {text: "Max mange des...", answer: "croquettes"},
+    {text: "Son jouet est une...", answer: "balle rouge"},
+    {text: "Il dort dans la...", answer: "cuisine"}
+  ],
+  options: ["croquettes", "balle rouge", "cuisine", "cage", "carottes"]
+};
+
+(function initRead(){
+  const c = document.getElementById('quizRead');
+  let mcqDone = false, blanksDone = false, matchDone = false;
+  
+  buildMCQ(c, readMCQ, ()=>{ mcqDone = true; checkReadDone(); });
+  
+  buildBlanks(c, [
+    "Max est un ", {answer:"chien"}, ". Il aime manger des ", {answer:"croquettes"}, ". Il dort dans un ", {answer:"panier"}, "."
+  ], 3, ()=>{ blanksDone = true; checkReadDone(); });
+  
+  buildMatch(c, associationData, ()=>{ matchDone = true; checkReadDone(); });
+
+  function checkReadDone(){
+    if(mcqDone && blanksDone && matchDone){
+      document.getElementById('readScore').innerHTML = '<div class="score-pill">✓ Activité terminée — bravo !</div>';
+      markDone('read');
+    }
+  }
+})();
+
+/* ----- Activity 3 : Fiche d'adoption ----- */
+function generateAdoptCard(){
+  const get = id => document.getElementById(id).value.trim();
+  const nom = get('f-nom') || '—';
+  document.getElementById('adoptName').textContent = nom;
+  document.getElementById('aAge').textContent = get('f-age') || '—';
+  document.getElementById('aAnimal').textContent = get('f-animal') || '—';
+  document.getElementById('aCouleur').textContent = get('f-couleur') || '—';
+  document.getElementById('aNourriture').textContent = get('f-nourriture') || '—';
+  document.getElementById('aJouet').textContent = get('f-jouet') || '—';
+  document.getElementById('aCaractere').textContent = get('f-caractere') || '—';
+  document.getElementById('aPhrase').textContent = get('f-phrase') ? '"' + get('f-phrase') + '"' : 'J\u2019aime mon animal parce que…';
+  document.getElementById('adoptCard').classList.add('show');
+  document.getElementById('adoptCard').scrollIntoView({behavior:'smooth', block:'center'});
+  markDone('write');
+}
+
+/* ----- Activity 4 : Audio Recorder ----- */
+let mediaRecorder, audioChunks = [], isRecording = false;
+async function toggleRecording(){
+  const btn = document.getElementById('recBtn');
+  const circle = document.getElementById('micCircle');
+  const status = document.getElementById('recStatus');
+  const playback = document.getElementById('recPlayback');
+
+  if(!isRecording){
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+      mediaRecorder.onstop = ()=>{
+        const blob = new Blob(audioChunks, {type:'audio/webm'});
+        const url = URL.createObjectURL(blob);
+        playback.style.display = 'block';
+        playback.innerHTML = `<audio controls src="${url}" style="width:100%;max-width:320px;height:38px;"></audio>`;
+        markDone('speak');
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      circle.classList.add('recording');
+      status.textContent = 'Enregistrement en cours…';
+      btn.textContent = 'Arrêter l\u2019enregistrement';
+    }catch(err){
+      status.textContent = 'Micro non disponible — enregistre-toi avec ton téléphone.';
+    }
+  } else {
+    mediaRecorder.stop();
+    isRecording = false;
+    circle.classList.remove('recording');
+    status.textContent = 'Enregistrement terminé';
+    btn.textContent = 'Recommencer l\u2019enregistrement';
+  }
+}
+
+function finishCourse(){
+  document.getElementById('finalScoreDisplay').textContent = `Ton score aux exercices : ${totalScore} / ${maxPossibleScore}`;
+  goTo('final');
+}
+
+function restart(){
+  totalScore = 0;
+  location.reload();
+}
+</script>
+</body>
+</html>
